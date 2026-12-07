@@ -1,6 +1,6 @@
 # Portfolio structure
 
-Current local revision prepared on 2026-10-13. [content.md](content.md) owns wording and disclosure; [DESIGN.md](../../DESIGN.md) records visual values. `src/App.tsx` owns the section order.
+This describes the current section and interaction structure. [Content](content.md) owns wording and disclosure, [design](../../DESIGN.md) owns visual values, and [performance](performance.md) owns prerendering and image delivery. `src/App.tsx` owns the section order.
 
 ## Section order and presentation
 
@@ -16,17 +16,17 @@ The introduction follows the Summary in the user's selected Dreamus resume. Care
 
 ## Interaction and responsive behavior
 
-Product and tool captures retain their aspect ratios and masking. All ten images are visible without opening disclosures and link to shipped originals. Videos, if supplied, require user playback. No generated decorative illustration, simulated device interface or technical diagram is used.
+Product and tool captures retain their aspect ratios and masking. The ten distinct product and tooling images are visible without opening disclosures and link to shipped originals; the hero reuses three of those product images. Lossless delivery variants preserve decoded pixels and use the original files as fallbacks. Videos, if supplied, require user playback. No generated decorative illustration, simulated device interface or technical diagram is used.
 
 The header uses the name wordmark. Its mobile menu closes on selection, Escape, outside pointer input or focus leaving the header; Escape returns focus to the trigger. Native disclosures use a plus/minus icon. Career identity remains above its project rows in normal document flow.
 
-Project cases use one title and selectively emphasized points. Disclosures use feature headings and bullet points for supplementary mechanisms; headings retain the project/group nesting. Shared tokens own section spacing, columns and typography. Text controls have a 44px minimum target. Reduced-motion styles remove the hero entrance, pointer tilt, transitions and smooth scrolling. The hero screens fan out once on entry. Fine-pointer movement tilts the stage with damped interpolation, which stops when settled. Touch input never tilts the stage. Other sections have no viewport-triggered entrance.
+Project cases use one title and selectively emphasized points. Disclosures use feature headings and bullet points for supplementary mechanisms; headings retain the project/group nesting. Shared tokens own section spacing, columns and typography. Text controls have a 44px minimum target. Reduced-motion styles remove the hero entrance, pointer tilt, transitions and smooth scrolling. The hero screens fan out once on entry. Pointer tilt runs only above 900px with a fine mouse pointer, hover support and no reduced-motion preference, and stops when settled. At 900px and below, the stage appears between identity and introduction; touch input never tilts it. Other sections have no viewport-triggered entrance.
 
 ## Ownership
 
 | Subject | Source |
 | --- | --- |
-| Introduction | `src/components/Hero.tsx` |
+| Introduction and hero motion | `src/components/Hero.tsx`, `src/components/Hero.module.css`, `src/lib/heroMotion.ts` |
 | Career | `src/data/experience.ts`, `src/components/Experience.tsx` |
 | Projects | `src/data/projects.ts`, `src/components/Projects.tsx`, `src/components/ProjectScene.tsx` |
 | AI workflows and tools | `src/components/HowIWork.tsx` |
@@ -35,10 +35,13 @@ Project cases use one title and selectively emphasized points. Disclosures use f
 | Activities | `src/data/activities.ts`, `src/components/Activities.tsx` |
 | Public profile links and navigation | `src/data/profile.ts` |
 | Shared icons | `src/components/Icon.tsx` |
+| Navigation activation | `src/hooks/useActiveSection.ts`, `src/components/Header.tsx` |
+| Lossless image delivery | `src/components/OptimizedImage.tsx`, `src/data/imageSources.json`, `scripts/optimize-images.mjs` |
+| Prerendering and hydration | `vite.config.ts`, `src/prerender.tsx`, `src/main.tsx` |
 | Visual values | `tokens.css`, `src/styles/`, component CSS modules |
 
 ## Verification
 
-`npm run check` validates the selected introduction/assets, font coverage, ESLint, TypeScript and the production build. Inspect actual desktop/mobile views after visual changes, including narrow layouts and expanded disclosures. Successful checks do not establish visual acceptance or public deployment.
+`npm run check` validates the selected introduction and asset approvals, font coverage, lossless-image integrity, frame/navigation regression tests, ESLint, TypeScript, the prerendered production build and its output contract. See [performance verification](performance.md#verification) for the behavioral comparisons. Documentation-only edits follow the narrower checks in [the index](README.md).
 
-The current project revision was inspected at 1440px desktop and 390px mobile, with the model detail expanded at 320px. The three project summaries use visible feature headings and bullets, all eight product images loaded outside disclosures, and no horizontal page overflow was observed. Earlier menu checks confirmed Escape focus restoration. Local review artifacts are kept outside the repository.
+For relevant implementation changes, inspect the production preview on desktop and narrow mobile layouts, including 320px, direct project links, expanded disclosures, menu dismissal and Escape focus restoration. Performance changes compare text, links, image dimensions and page geometry against the prior release. Successful checks do not establish visual acceptance or public deployment. Keep local review artifacts outside the repository.

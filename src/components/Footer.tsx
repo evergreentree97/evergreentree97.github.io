@@ -4,7 +4,6 @@ export function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={styles.meta}>
-        <p>© 2026 최상록</p>
         <a href="#top" aria-label="페이지 맨 위로 이동">
           <span>맨 위로</span>
         </a>

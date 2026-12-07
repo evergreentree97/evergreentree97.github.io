@@ -4,7 +4,7 @@ Performance changes preserve the selected copy, layout, original-image links, na
 
 ## Initial rendering
 
-The installed Preact Vite preset prerenders `src/App.tsx` into `#root` using the build-only `src/prerender.tsx` entry. The browser hydrates that HTML through `src/main.tsx`; local development still renders an empty root normally. Static HTML exposes text, anchors and image sources without waiting for JavaScript execution. Server rendering is not bundled into the browser entry.
+The installed Preact Vite preset prerenders `src/App.tsx` into `#root` through `src/prerender.tsx` at build time. The browser hydrates that HTML through `src/main.tsx`; local development still renders an empty root normally. Static HTML exposes text, anchors and image sources without waiting for JavaScript execution. Keep the server renderer dynamically imported inside the prerender function so it stays out of the initial browser modules.
 
 The regular body font and semibold name font are preloaded. Other font weights load through the existing self-hosted subset and `font-display: swap`. Hero images remain eager, with high fetch priority only on the central Vuddy image. Below-the-fold images keep native lazy loading and use asynchronous decoding.
 

@@ -56,7 +56,7 @@ rounded:
 
 # Portfolio design reference
 
-This records the local revision prepared on 2026-10-13. Visual acceptance and deployment are separate steps. Preserve the selected introduction and factual contribution scope. Earlier studies do not authorize additional redesign. [Content](docs/portfolio/content.md) owns wording and disclosure, and [structure](docs/portfolio/structure.md) owns component organization. Local verification does not establish a public deployment.
+This records the current visual baseline, including the approved hero layout and motion. Preserve the selected introduction and factual contribution scope. Earlier studies do not authorize additional redesign. [Content](docs/portfolio/content.md) owns wording and disclosure, [structure](docs/portfolio/structure.md) owns component organization, and [performance](docs/portfolio/performance.md) owns delivery and calculation optimizations. Source files own runtime values. Visual acceptance, local verification and public deployment are separate states.
 
 ## Project presentation
 
@@ -68,7 +68,7 @@ All essential contributions are visible without interaction. The native disclosu
 
 The shared reading width remains 1120px with 32px gutters, reduced to 24px on mobile. All eight approved product screens retain their aspect ratio and masking and are visible without expanding details. Images remain bounded within their covers and link to the shipped originals.
 
-Covers and screenshots stay static. Linked-image hover uses a thin blue outline without moving the image or enlarging its shadow. Text controls respond through color. No section uses a viewport-triggered entrance. Videos, if supplied in project data, require user playback.
+Within project articles, covers and screenshots stay static. Their linked-image hover uses a thin blue outline without moving the image or enlarging its shadow, and text controls respond through color. The hero has its own entry and pointer motion, described below. Other sections have no viewport-triggered entrance. Videos, if supplied in project data, require user playback.
 
 ## Shared visual language
 
@@ -80,7 +80,7 @@ Links use restrained color feedback; Career titles and profile links underline o
 
 ## Other current sections
 
-The hero uses a large name and blue role in the left column, followed by the unchanged introduction at a 475px reading width and the project/profile links. The right column presents the approved Momentica, Vuddy chat and masked AI chat images, retaining aspect ratios and adding no simulated device chrome. The product stage uses open white space, neutral layered screen shadows and a soft floor shadow. It has no colored backdrop or outer ring. Screens fan out once over 1.3 seconds, following the 900ms identity entrance with short staggered delays. Fine-pointer movement tilts the parent stage with damped interpolation and no component re-renders. The frame loop ends when the stage settles. Reduced-motion preferences disable the entrance, tilt and moving hover feedback. Mobile places the stage below the identity and above the two introduction paragraphs, reducing screen sizes at 480px and 350px. The experience sentence remains in the first paragraph. Other sections retain their existing presentation. In the PDF, the name is 24pt, the role 9.5pt and the profile links 9pt; the isolated website/date row is replaced by a compact Portfolio link.
+The hero uses a large name and blue role in the left column, followed by the unchanged introduction at a 475px reading width and the project/profile links. The right column presents the approved Momentica, Vuddy chat and masked AI chat images, retaining aspect ratios and adding no simulated device chrome. The product stage uses open white space, neutral layered screen shadows and a soft floor shadow. The rejected blue ellipse and outlined ring are not part of the selected design. The identity entrance lasts 900ms, while the screens fan out once over 1.3 seconds with short staggered starts. Mouse movement tilts the parent stage only above 900px with hover support and no reduced-motion preference, using damped interpolation and no component re-renders. The frame loop ends when the stage settles. Reduced-motion preferences disable the entrance, tilt and moving hover feedback. At 900px and below, the layout places the stage below the identity and above the two introduction paragraphs, reducing screen sizes again at 480px and 350px. The experience sentence remains in the first paragraph. Other sections retain their existing presentation. In the PDF, the name is 24pt, the role 9.5pt and the profile links 9pt; the isolated website/date row is replaced by a compact Portfolio link.
 
 Career starts with a 32px employer name, a quiet affiliation and company description. Role and tenure align to the right on desktop and stack below the company on mobile. A stronger rule separates employment identity from three open project rows. Desktop rows use a 240px identity column and a flexible contribution column. Vuddy leads with a 24px blue linked title; other row titles use 22px, and the two nested AI projects use 18px. Dates use 13px muted text and contributions retain 16px body text. All Career contributions use bullet lists, including Momentica; selected technical emphasis and contribution boundaries remain. At 1023px, the identity column narrows to 200px and the AI projects stack. At 600px, all rows stack; an inset vertical rule identifies the AI projects as children of the TF group. Company information stays in normal document flow. No new panels, icons or animation are introduced.
 
@@ -92,10 +92,10 @@ Side projects use open columns with names before dates. Open source uses two col
 
 Runtime values live in [Projects](src/components/Projects.module.css), [ProjectScene](src/components/ProjectScene.module.css), [shared styles](src/styles/global.css) and the owning component modules. The earlier technical-case components and data have been removed. Source files own the current implementation.
 
-Run `npm run check` and inspect actual desktop/mobile views, including 320px, after relevant changes. Passing checks does not establish visual acceptance or a public deployment.
+Run `npm run check` after code, asset or dependency changes, and inspect actual desktop/mobile views, including 320px, when layout or interaction changes. Documentation-only edits follow the checks in [the document index](docs/portfolio/README.md). Passing checks does not establish visual acceptance or a public deployment.
 
-## Spacing and icons, 2026-10-13
+## Spacing and icons
 
 The header uses the name as its wordmark without a separate decorative Android symbol. Shared `Icon.tsx` supplies 18px GitHub, LinkedIn and disclosure icons, with a 20px mobile menu icon. Text controls use a minimum 44px target. Native disclosures show a plus when closed and a minus when open. Major-section, heading-to-content and column spacing use shared tokens. The approved introduction, contribution scope and ten images remain intact.
 
-The introduction-to-Career gap is 48px on desktop and 40px on narrow mobile layouts. In PDF output, use 10pt from identity to introduction, 6pt between introduction paragraphs and 16pt before Career. Keep the document continuous: do not bind a project header to its complete image block when that moves the next section out of available page space.
+Career starts 48px below the hero on desktop and 40px below it on narrow mobile layouts. In PDF output, use 10pt from identity to introduction, 6pt between introduction paragraphs and 16pt before Career. Keep the document continuous: do not bind a project header to its complete image block when that moves the next section out of available page space.

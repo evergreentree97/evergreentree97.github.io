@@ -1,6 +1,6 @@
 # Portfolio content
 
-This is the current authority for public wording, contribution scope and asset disclosure. Start with [README.md](README.md). The latest explicit user request takes precedence over earlier wording and general writing or design skills. This version was approved for release on 2026-10-13.
+This is the current authority for public wording, contribution scope and asset disclosure. Start with [README.md](README.md). The latest explicit user request takes precedence over earlier wording and general writing or design skills. The selected introduction and asset permissions below remain the content baseline; later layout and performance work does not by itself authorize a copy change.
 
 ## Selected introduction
 
@@ -89,7 +89,7 @@ The AI section starts with its heading and representative case, without a generi
 
 ## Public assets
 
-Use official public product screens or the specific derivatives recorded below. Figma file access is not permission to publish other nodes. A user-selected export does not establish company approval or a license for the whole file. Preserve masking and approved image content; do not redraw product screens or add simulated device interfaces.
+Use official public product screens or the specific derivatives recorded below. Figma file access is not permission to publish other nodes. A user-selected export does not establish company approval or a license for the whole file. Preserve masking and approved image content; do not redraw product screens or add simulated device interfaces. Lossless WebP files generated from these approved originals are delivery-only derivatives, retain the original-image links and fallbacks, and do not expand public disclosure permissions. [Performance](performance.md#lossless-image-delivery) owns generation and integrity checks.
 
 | 공개 파일 | Figma 출처 | 허용 범위 |
 |---|---|---|
@@ -119,7 +119,7 @@ At the user's request, tool figures have no visible captions about demonstration
 
 Update rendered content and this guide together when the user changes the introduction or disclosure choices. `npm run check:content` checks the approved introduction and public assets; it does not enforce historical project wording. Keep the font subset and metadata synchronized with actual rendered text. Font maintenance is documented in [public/fonts/README.md](../../public/fonts/README.md).
 
-The tools section uses descriptive public headings: `AI를 활용한 QA 티켓 처리`, `역할별 AI 리뷰` and `Android 네트워크 디버깅 도구`. Keep the original internal tool name in asset provenance only; visible headings and image accessibility text should explain the tool's function.
+The tools section uses descriptive public headings: `Agent 기반 QA 워크플로우`, `기획 문서와 디자인 토큰`, `역할별 AI 리뷰` and `Android 네트워크 디버깅 도구`. Keep the original internal tool name in asset provenance only; visible headings and image accessibility text should explain the tool's function.
 
 Use bullets consistently for parallel contributions in Career and the development-tools section. Momentica follows the same contribution-list format as Vuddy and the AI projects. The network debugging tool keeps its motivation as a short paragraph and presents usage details as bullets. Background descriptions and the selected introduction remain prose.
 
