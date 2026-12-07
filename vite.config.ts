@@ -7,5 +7,11 @@ export default defineConfig({
   build: {
     target: 'es2022',
     cssCodeSplit: true,
+    rolldownOptions: {
+      input: {
+        main: 'index.html',
+        dayone: 'dayone/index.html',
+      },
+    },
   },
 })

@@ -1,5 +1,7 @@
 # 포트폴리오 구조
 
+The `/dayone/` entry reuses the home layout below. The essay is separate, as recorded in [dayone.md](dayone.md).
+
 공개 문구와 사실 기준은 [`content.md`](content.md)가 소유한다. 이 문서는 현재 작업 트리의 화면 순서와 유지할 레이아웃 결정만 관리한다.
 
 ## 현재 기준
