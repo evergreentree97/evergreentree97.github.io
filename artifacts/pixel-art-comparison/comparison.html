@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pixel Art Refresh — Before / After</title>
+    <style>
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        background: #17251c;
+        color: #f3f0df;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+      main {
+        width: min(100%, 1440px);
+        margin: 0 auto;
+        padding: 42px;
+      }
+      header {
+        display: flex;
+        align-items: end;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 28px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #6f8874;
+      }
+      h1, p { margin: 0; }
+      h1 {
+        color: #f3f0df;
+        font-size: 24px;
+        letter-spacing: 0.08em;
+      }
+      header p {
+        color: #a9bea9;
+        font-size: 13px;
+      }
+      section + section { margin-top: 30px; }
+      section > h2 {
+        margin: 0 0 12px;
+        color: #d7a85c;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+      }
+      .pair {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+      }
+      figure {
+        margin: 0;
+        overflow: hidden;
+        border: 1px solid #6f8874;
+        background: #263a2c;
+      }
+      figcaption {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 36px;
+        padding: 0 12px;
+        border-bottom: 1px solid #6f8874;
+        color: #f3f0df;
+        font-size: 11px;
+        letter-spacing: 0.16em;
+      }
+      figcaption span:last-child { color: #a9bea9; }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>PIXEL ART REFRESH</h1>
+        <p>evergreentree97.github.io · 1440 × 1000 viewport</p>
+      </header>
+      <section>
+        <h2>01 · HERO</h2>
+        <div class="pair">
+          <figure>
+            <figcaption><span>BEFORE</span><span>여정의 풍경</span></figcaption>
+            <img src="before-hero.png" alt="Hero 적용 전" />
+          </figure>
+          <figure>
+            <figcaption><span>AFTER</span><span>개발자의 작업실</span></figcaption>
+            <img src="after-hero.png" alt="Hero 적용 후" />
+          </figure>
+        </div>
+      </section>
+      <section>
+        <h2>02 · SELECTED WORK</h2>
+        <div class="pair">
+          <figure>
+            <figcaption><span>BEFORE</span><span>설명형 다이어그램</span></figcaption>
+            <img src="before-projects.png" alt="프로젝트 적용 전" />
+          </figure>
+          <figure>
+            <figcaption><span>AFTER</span><span>환경 중심 스토리텔링</span></figcaption>
+            <img src="after-projects.png" alt="프로젝트 적용 후" />
+          </figure>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

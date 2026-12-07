@@ -4,7 +4,7 @@ Public portfolio deployed to [evergreentree97.github.io](https://evergreentree97
 
 ## Local development
 
-Node.js 22 or later is recommended.
+Use Node.js 24.22.1 from `.nvmrc`. Supported security-patch versions are listed in `package.json` `engines`.
 
 ```bash
 npm install
