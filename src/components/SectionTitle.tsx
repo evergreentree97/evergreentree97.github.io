@@ -9,7 +9,7 @@ type SectionTitleProps = {
 
 export function SectionTitle({ id, title, action }: SectionTitleProps) {
   return (
-    <div className={styles.headingRow}>
+    <div className={styles.headingRow} data-reveal="section">
       <div>
         <h2 id={id}>{title}</h2>
       </div>

@@ -89,50 +89,52 @@ function PointList({ points, nested = false }: { points: ProjectPoint[]; nested?
 export function ProjectScene({ project }: { project: FeaturedProject }) {
   return (
     <article className={styles.project} id={project.id} data-project={project.id} aria-labelledby={`${project.id}-title`}>
-      <div className={styles.information}>
-        <div className={styles.identity}>
-          <h3 id={`${project.id}-title`}>{project.name}</h3>
+      <h3 id={`${project.id}-title`} className={styles.projectHeading}>{project.name}</h3>
+      <div className={styles.overview}>
+        <div className={styles.information} data-reveal="project">
           <p className={styles.metadata}><span>{project.eyebrow}</span><span>{project.period}</span></p>
+          <div className={styles.description}>
+            <p className={styles.introduction}>{project.headline}</p>
+            {project.links.map((link) => <a className={styles.serviceLink} key={link.href} href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>{link.label}</a>)}
+          </div>
         </div>
-        <div className={styles.description}>
-          <p className={styles.introduction}>{project.headline}</p>
-          {project.links.map((link) => <a className={styles.serviceLink} key={link.href} href={link.href} target={link.external ? '_blank' : undefined} rel={link.external ? 'noreferrer' : undefined}>{link.label}</a>)}
-        </div>
-      </div>
-      <div className={styles.coverFrame}>
-        <div className={styles.cover}>
-          <div className={styles.screens}>
-            {project.media.map((media) => (
-              <figure key={media.src} className={`${styles.screen} ${media.featured ? styles.mainScreen : ''}`}>
-                {media.type === 'image' ? (
-                  <a href={media.src} target="_blank" rel="noreferrer" aria-label={`${media.alt}, 원본 화면 열기`}>
-                    <MediaContent media={media} />
-                  </a>
-                ) : <MediaContent media={media} />}
-              </figure>
-            ))}
+        <div className={styles.coverFrame} data-reveal="media">
+          <div className={styles.cover}>
+            <div className={styles.screens}>
+              {project.media.map((media) => (
+                <figure key={media.src} className={`${styles.screen} ${media.featured ? styles.mainScreen : ''}`}>
+                  {media.type === 'image' ? (
+                    <a href={media.src} target="_blank" rel="noreferrer" aria-label={`${media.alt}, 원본 화면 열기`}>
+                      <MediaContent media={media} />
+                    </a>
+                  ) : <MediaContent media={media} />}
+                </figure>
+              ))}
+            </div>
           </div>
         </div>
       </div>
 
-      <div className={styles.contribution}>
-        {project.contribution.map((item) => (
-          <section className={styles.case} key={item.title} aria-label={item.title}>
-            <h4>{item.title}</h4>
-            <PointList points={item.points} />
-          </section>
-        ))}
-      </div>
-      <p className={styles.technologies}>{project.technologies.join(' / ')}</p>
+      <div className={styles.reading}>
+        <div className={styles.contribution}>
+          {project.contribution.map((item) => (
+            <section className={styles.case} key={item.title} aria-label={item.title}>
+              <h4>{item.title}</h4>
+              <PointList points={item.points} />
+            </section>
+          ))}
+        </div>
+        <p className={styles.technologies}>{project.technologies.join(' / ')}</p>
 
-      {project.highlightGroups.some((group) => group.highlights.length > 0) && <details className={styles.disclosure}>
-        <summary>
-          <span className={styles.closedLabel}>개발 내용 더 보기</span>
-          <span className={styles.openLabel}>개발 내용 접기</span>
-          <Icon name="expand" />
-        </summary>
-        <WorkDetails project={project} />
-      </details>}
+        {project.highlightGroups.some((group) => group.highlights.length > 0) && <details className={styles.disclosure}>
+          <summary>
+            <span className={styles.closedLabel}>개발 내용 더 보기</span>
+            <span className={styles.openLabel}>개발 내용 접기</span>
+            <Icon name="expand" />
+          </summary>
+          <WorkDetails project={project} />
+        </details>}
+      </div>
     </article>
   )
 }

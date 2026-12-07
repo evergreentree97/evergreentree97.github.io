@@ -10,5 +10,15 @@
 }
 
 .experienceShell {
+  padding-bottom: var(--space-3xl);
   background: var(--color-paper);
+}
+
+.toolsShell {
+  padding-bottom: var(--space-3xl);
+  background: var(--color-tools-canvas);
+}
+
+@media (max-width: 760px) {
+  .experienceShell, .toolsShell { padding-bottom: var(--space-2xl); }
 }

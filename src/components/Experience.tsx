@@ -31,10 +31,10 @@ function CareerProject({ project, grouped = false }: { project: ExperienceProjec
 export function Experience() {
   return (
     <section className={styles.experience} id="experience" aria-labelledby="experience-title">
-      <h2 id="experience-title" className={styles.sectionTitle}>경력</h2>
+      <h2 id="experience-title" className={styles.sectionTitle} data-reveal="section">경력</h2>
       {experiences.map((experience) => (
         <article className={styles.employer} key={`${experience.organization}-${experience.period}`}>
-          <header className={styles.identity}>
+          <header className={styles.identity} data-reveal="content">
             <div>
               <div className={styles.companyHeading}>
                 <h3>{experience.organization}</h3>
@@ -49,7 +49,7 @@ export function Experience() {
           </header>
           <div className={styles.work}>
             {experience.chapters.map((chapter) => (
-              <div key={chapter.title ?? chapter.projects[0].title} className={chapter.title ? styles.group : styles.single}>
+              <div key={chapter.title ?? chapter.projects[0].title} className={chapter.title ? styles.group : styles.single} data-reveal="content">
                 {chapter.title && (
                   <div className={styles.groupHeading}>
                     <h4 className={styles.groupTitle}>{chapter.title}</h4>

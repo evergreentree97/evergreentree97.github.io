@@ -65,7 +65,7 @@ export const featuredProjects: FeaturedProject[] = [
           { text: 'Clean Architecture와 MVI 패턴을 기반으로 Feature 단위 Multi-Module 구조 초기 설계', children: [
             { text: 'Gradle Convention Plugin으로 모듈별 빌드 설정과 의존성 관리 일원화' },
           ] },
-          { text: 'Feature 모듈과 MVI 보일러플레이트 템플릿, 디자인 토큰과 Analytics Event 코드 생성 파이프라인을 구축해 반복적인 수작업과 설정 누락을 줄이도록 자동화' },
+          { text: '반복 작업을 자동화하고 필요한 설정이 빠지지 않도록 Feature 모듈과 MVI 보일러플레이트 템플릿, 디자인 토큰과 Analytics Event 코드 생성 파이프라인 구축' },
           { text: '시맨틱 컬러 토큰 구조를 체계화해 브랜드 리뉴얼 시 개별 화면 코드 수정 없이 토큰 매핑 변경만으로 앱 전반의 테마 색상 일괄 반영', emphasis: '개별 화면 코드 수정 없이' },
         ],
       },
@@ -86,13 +86,6 @@ export const featuredProjects: FeaturedProject[] = [
           { text: 'Media3 ExoPlayer 기반 HLS 영상 플레이어 초기 구현과 코어 모듈 설계' },
           { text: '일반 화면과 전체 화면 간 플레이어 인스턴스를 공유해 끊김 없는 재생 환경 제공', emphasis: '끊김 없는 재생 환경' },
           { text: '정확한 시청 통계 집계를 위해 재생 위치와 누적 시청 시간을 분리해 서버에 기록' },
-        ],
-      },
-      {
-        title: '이미지 컴포넌트와 Custom Lint',
-        points: [
-          { text: '화면 크기에 맞춘 이미지 리사이징 컴포넌트를 설계해 불필요한 고해상도 Bitmap 로딩을 줄이고 이미지 처리 방식 통일' },
-          { text: '표준 이미지 컴포넌트 사용 규칙을 Custom Lint로 검사하고 presentation 모듈에 자동 적용해, Compose Image 직접 사용 시 경고하도록 구성' },
         ],
       },
     ],
@@ -138,10 +131,10 @@ export const featuredProjects: FeaturedProject[] = [
             ]
           },
           {
-            title: '답장 원문 탐색',
+            title: '답장 대상 메시지 탐색',
             points: [
               {
-                text: '현재 목록 밖의 과거 메시지에 대한 답장을 눌러도 원문을 찾아갈 수 있도록, 원문 작성 시점을 기준으로 양방향 페이징을 설계해 대화 맥락을 유지하는 원문 탐색 구현'
+                text: '답장 대상 메시지가 현재 목록에 없어도 해당 메시지로 이동해 대화 맥락을 확인할 수 있도록, 메시지 작성 시점 기준의 양방향 페이징 설계와 탐색 기능 구현'
               }
             ]
           },

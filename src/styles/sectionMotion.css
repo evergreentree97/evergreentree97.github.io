@@ -1,0 +1,39 @@
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal-state='pending'] {
+    opacity: 0;
+    transform: translate3d(0, 20px, 0);
+  }
+
+  [data-reveal-state='visible'] {
+    transition: opacity 520ms var(--ease-out), transform 520ms var(--ease-out);
+  }
+
+  [data-reveal='section'] { clip-path: inset(0); }
+  [data-reveal='section'][data-reveal-state='pending'] {
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 14px, 0);
+  }
+  [data-reveal='section'][data-reveal-state='visible'] {
+    transition: opacity 560ms var(--ease-out), transform 560ms var(--ease-out), clip-path 560ms var(--ease-out);
+  }
+
+  [data-reveal='project'][data-reveal-state='pending'] { transform: translate3d(0, 28px, 0); }
+  [data-reveal='project'][data-reveal-state='visible'] { transition-duration: 640ms; }
+
+  [data-reveal='media'][data-reveal-state='pending'] { transform: translate3d(0, 40px, 0) scale(0.985); }
+  [data-reveal='media'][data-reveal-state='visible'] { transition-duration: 760ms; }
+
+  @media (max-width: 760px) {
+    [data-reveal='project'][data-reveal-state='pending'] { transform: translate3d(0, 20px, 0); }
+    [data-reveal='media'][data-reveal-state='pending'] { transform: translate3d(0, 28px, 0) scale(0.985); }
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+  }
+}

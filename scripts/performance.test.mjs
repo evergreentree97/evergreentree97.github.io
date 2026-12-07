@@ -32,6 +32,85 @@ function scheduler() {
   return { window, frames, step, settle }
 }
 
+function sectionMotionFixture({ supported = true, reduced = false } = {}) {
+  class Element {
+    constructor(top) { this.top = top; this.dataset = {} }
+    getBoundingClientRect() { return { top: this.top } }
+    contains() { return false }
+    closest() { return this }
+  }
+  const targets = [new Element(300), new Element(900), new Element(1800)]
+  const listeners = new Map()
+  const root = {
+    querySelectorAll: () => targets,
+    addEventListener: (name, callback) => listeners.set(name, callback),
+    removeEventListener: (name) => listeners.delete(name),
+  }
+  const preference = Object.assign(new EventTarget(), { matches: !reduced })
+  let observer
+  class IntersectionObserver {
+    observed = new Set()
+    constructor(callback) { this.callback = callback; observer = this }
+    observe(target) { this.observed.add(target) }
+    unobserve(target) { this.observed.delete(target) }
+    disconnect() { this.observed.clear() }
+  }
+  const window = { innerHeight: 800, matchMedia: () => preference }
+  if (supported) window.IntersectionObserver = IntersectionObserver
+  const { attachSectionMotion } = load('lib/sectionMotion.ts', {
+    window, document: { activeElement: null }, Element, IntersectionObserver,
+  })
+  const cleanup = attachSectionMotion(root)
+  return { targets, listeners, preference, cleanup, get observer() { return observer } }
+}
+
+test('section entry observes only offscreen content and reveals each target once', () => {
+  const fixture = sectionMotionFixture()
+  const [onscreen, first, second] = fixture.targets
+  assert.equal(onscreen.dataset.revealState, undefined)
+  assert.equal(first.dataset.revealState, 'pending')
+  assert.equal(fixture.observer.observed.size, 2)
+  fixture.observer.callback([{ target: first, isIntersecting: false }])
+  assert.equal(first.dataset.revealState, 'pending')
+  fixture.observer.callback([{ target: first, isIntersecting: true }])
+  assert.equal(first.dataset.revealState, 'visible')
+  assert.equal(fixture.observer.observed.has(first), false)
+  fixture.observer.callback([{ target: first, isIntersecting: false }])
+  assert.equal(first.dataset.revealState, 'visible')
+  fixture.observer.callback([{ target: second, isIntersecting: true }])
+  assert.equal(fixture.observer.observed.size, 0)
+  fixture.cleanup()
+})
+
+test('keyboard focus and a reduced-motion change reveal pending content immediately', () => {
+  const fixture = sectionMotionFixture()
+  const [, first, second] = fixture.targets
+  fixture.listeners.get('focusin')({ target: first })
+  assert.equal(first.dataset.revealState, 'instant')
+  fixture.preference.matches = false
+  fixture.preference.dispatchEvent(new Event('change'))
+  assert.equal(second.dataset.revealState, 'instant')
+  assert.equal(fixture.observer.observed.size, 0)
+  fixture.cleanup()
+  assert.equal(fixture.listeners.size, 0)
+})
+
+test('unsupported observers, reduced motion and cleanup never leave content hidden', () => {
+  for (const options of [{ supported: false }, { reduced: true }]) {
+    const fixture = sectionMotionFixture(options)
+    assert(fixture.targets.every((target) => target.dataset.revealState === undefined))
+    assert.equal(fixture.listeners.size, 0)
+    fixture.cleanup()
+  }
+  const fixture = sectionMotionFixture()
+  fixture.cleanup()
+  assert(fixture.targets.every((target) => target.dataset.revealState === 'instant'))
+  assert.equal(fixture.observer.observed.size, 0)
+  fixture.preference.matches = false
+  fixture.preference.dispatchEvent(new Event('change'))
+  assert(fixture.targets.every((target) => target.dataset.revealState === 'instant'))
+})
+
 function motionFixture() {
   const timing = scheduler()
   const preference = Object.assign(new EventTarget(), { matches: true })

@@ -29,7 +29,7 @@ export function HowIWork() {
     <section className={styles.section} id="how-i-work" aria-labelledby="how-i-work-title">
       <SectionTitle id="how-i-work-title" title="AI 활용과 개발 자동화" />
 
-      <article className={styles.qaCase} aria-labelledby="qa-harness-title">
+      <article className={styles.qaCase} aria-labelledby="qa-harness-title" data-reveal="content">
         <div className={styles.qaIntroduction}>
           <h3 id="qa-harness-title">Agent 기반 QA 워크플로우</h3>
           <div className={styles.caseIntroduction}>
@@ -62,7 +62,7 @@ export function HowIWork() {
       </article>
 
       <div className={styles.practices}>
-        <article className={styles.practice} aria-labelledby="ai-design-title">
+        <article className={styles.practice} aria-labelledby="ai-design-title" data-reveal="content">
           <h3 id="ai-design-title">기획 문서와 디자인 토큰</h3>
           <div className={styles.practiceBody}>
             <p>기획과 디자인 변경이 구현에 일관되게 반영되도록 GitHub SSOT와 Figma MCP를 연결하는 개발 흐름을 제안하고 팀에 적용</p>
@@ -73,7 +73,7 @@ export function HowIWork() {
           </div>
         </article>
 
-        <article className={styles.practice} aria-labelledby="ai-review-title">
+        <article className={styles.practice} aria-labelledby="ai-review-title" data-reveal="content">
           <h3 id="ai-review-title">역할별 AI 리뷰</h3>
           <div className={styles.practiceBody}>
             <ul className={styles.bullets}>
@@ -85,7 +85,7 @@ export function HowIWork() {
         </article>
       </div>
 
-      <article className={styles.inspector} aria-labelledby="inspector-title">
+      <article className={styles.inspector} aria-labelledby="inspector-title" data-reveal="content">
         <div className={styles.inspectorIntroduction}>
           <div>
             <h3 id="inspector-title">Android 네트워크 디버깅 도구</h3>

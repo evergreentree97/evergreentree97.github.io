@@ -6,7 +6,7 @@ export function Activities() {
   return (
     <section className={styles.section} id="activities" aria-labelledby="activities-title">
       <SectionTitle id="activities-title" title="대외 활동" />
-      <div className={styles.grid}>
+      <div className={styles.grid} data-reveal="content">
         {activities.map((activity) => (
           <article key={activity.organization}>
             <h3>{activity.organization}</h3>
